@@ -80,6 +80,6 @@ def transform(records):
     # REMOVE DUPLICATES
     meta_df = pd.DataFrame(meta).drop_duplicates(subset=["id"])
     media_df = pd.DataFrame(media).drop_duplicates(subset=["objectid"])
-    colors_df = pd.DataFrame(colors)
+    colors_df = pd.DataFrame(colors).drop_duplicates()
 
     return meta_df, media_df, colors_df

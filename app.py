@@ -140,7 +140,29 @@ elif selected == "Queries":
                 insert_dataframe(media, "artifact_media")
                 insert_dataframe(colors, "artifact_colors")
 
-                st.success("Data inserted successfully (no duplicates)")
+                st.success("Data inserted successfully")
+                # 🔥 SHOW INSERTED TABLES
+
+                st.markdown("## 🏺 Artifact Metadata")
+                meta_db = pd.read_sql(
+                    "SELECT * FROM artifact_metadata ORDER BY classification",
+                    engine
+                )
+                st.dataframe(meta_db, use_container_width=True)
+
+                st.markdown("## 🖼️ Artifact Media")
+                media_db = pd.read_sql(
+                    "SELECT * FROM artifact_media",
+                    engine
+                )
+                st.dataframe(media_db, use_container_width=True)
+
+                st.markdown("## 🎨 Artifact Colors")
+                colors_db = pd.read_sql(
+                    "SELECT * FROM artifact_colors",
+                    engine
+                )
+                st.dataframe(colors_db, use_container_width=True)
 
     # ─────────────────────────────────────────
     # STAGE 3 — SQL QUERIES
