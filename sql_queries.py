@@ -24,13 +24,29 @@ QUERIES = {
 "SELECT AVG(rank) AS avg_rank FROM artifact_media",
 
 "8. Which artifacts have a higher colorcount than mediacount?":
-"SELECT * FROM artifact_media WHERE colorcount > mediacount",
+"""
+SELECT 
+    m.title,
+    a.mediacount,
+    a.colorcount
+FROM artifact_media a
+JOIN artifact_metadata m
+ON a.objectid = m.id
+WHERE a.colorcount IS NOT NULL
+AND a.mediacount IS NOT NULL
+AND a.colorcount > a.mediacount
+""",
 
 "9. List all artifacts created between 1500 and 1600":
 "SELECT * FROM artifact_media WHERE datebegin >= 1500 AND dateend <= 1600",
 
 "10. How many artifacts have no media files?":
-"SELECT objectid FROM artifact_media WHERE mediacount = 0",
+"""
+SELECT COUNT(*) AS no_media_artifacts
+FROM artifact_media
+WHERE mediacount = 0
+OR mediacount IS NULL
+""",
 
 # ───── artifact_colors ─────
 "11. What are all the distinct hues used in the dataset?":
@@ -61,7 +77,7 @@ ORDER BY percent DESC
 """SELECT m.title, c.hue
    FROM artifact_metadata m
    JOIN artifact_colors c ON m.id = c.objectid
-   WHERE m.culture = 'byzantine'""",
+   WHERE LOWER(m.culture) LIKE '%byzantine%'""",
 
 "17. List each artifact title with its associated hues.":
 """SELECT m.title, c.hue
@@ -100,7 +116,7 @@ ORDER BY percent DESC
 "SELECT medium, COUNT(*) AS total FROM artifact_metadata GROUP BY medium ORDER BY total DESC LIMIT 10",
 
 "24. Missing Culture Count":
-"SELECT * FROM artifact_metadata WHERE culture IS NULL",
+"SELECT COUNT(*) AS missing_culture_count FROM artifact_metadata WHERE culture IS NULL",
 
 "25. Total Artifacts Collected":
 "SELECT COUNT(*) AS total_artifacts FROM artifact_metadata"
